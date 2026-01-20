@@ -1,0 +1,128 @@
+body {
+    margin-top: 0;
+    margin-left: 0;
+    margin-right: 0;
+    background: #5F5F5F;
+}
+
+.menu_button {
+    background-color: black;
+}
+
+.top_bar {
+    background-color: #0E5F42;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    border-bottom: 3px solid black;
+    margin-bottom: 25px;
+}
+
+.top_bar_item {
+    color: white;
+    text-decoration: none;
+    font-size: 100%;
+    justify-content: space-between;
+    margin-left: 3%;
+    margin-right: 7%;
+}
+
+.title {
+    color: white;
+    font-size: 23px;
+    margin-left: 50px;
+    font-weight: 600;
+}
+
+#profile {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-right: 3%;
+    height: 30px;
+    width: 7%;
+    align-items: center;
+    color: white;
+    padding-left: 3%;
+}
+
+.adminAddLabels {
+    font-size: 18px;
+    color: white;
+}
+
+.adminAddTextbox {
+    float: right;
+    width: 55%;
+    height: 20px;
+    margin-right: 5%;
+    background-color: #9A9A9A;
+    border: 1px solid rgb(207, 207, 207);
+    color: white;
+    padding-left: 1.5%;
+    font-size: 15px;
+}
+
+.managerAddContents {
+    width: 30%;
+    height: 450px;
+    float: left;
+    margin-left: 2%;
+    margin-top: 80px;
+}
+
+#save {
+    height: 38px;
+    width: 35%;
+    background: #004807;
+    border-radius: 5px;
+    color: white;
+    float: right;
+    margin-top: 50px;
+    margin-right: 3%;
+}
+
+#addManager {
+    height: 600px;
+    width: 94%;
+    margin: 0 auto;
+}
+
+#profilePic_add {
+    height: 38px;
+    width: 45%;
+    background: #2C2C2C;
+    border-radius: 5px;
+    color: white;
+    margin-left: 10%;
+    margin-top: 50px;
+    float: left;
+}
+
+.managerAddImage {
+    width: 90%;
+    height: 220px;
+    float: left;
+}
+
+#managerImg {
+    width: 200px;
+    border: 1px solid white;
+    background-color: white;
+    height: 200px;
+    float: left;
+    border-radius: 50%;
+    margin-left: 5%;
+}
+
+#chooseAdminFromVolunteers{
+    height: 38px;
+    width: 35%;
+    background: #0003b1;
+    border-radius: 5px;
+    color: white;
+    margin-top: 90px;
+    margin-left: 32.5%;
+}

@@ -1,0 +1,220 @@
+body{
+    margin-top: 0;
+    margin-left: 0;
+    margin-right: 0;
+    background: #5F5F5F;
+}
+.menu_button{
+    background-color: black;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    color:white;
+}
+
+th, td {
+    padding: 7px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px; 
+    border: 2px solid #ddd/* Maksimum genişlik belirlenirse, bu değeri dilediğiniz gibi ayarlayabilirsiniz */
+}
+.adminInfo{
+    width: 125px;
+    max-width: 125px;
+}
+
+.top_bar{
+    background-color: #0E5F42;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    border-bottom: 3px solid  black;
+    margin-bottom:25px;
+}
+
+.top_bar_item{
+    color: white;
+    text-decoration: none;
+    font-size: 100%;
+    justify-content: space-between;  
+    margin-left: 3%;
+    margin-right: 7%;  
+}
+.title{
+    color:white;
+    font-size:23px;
+    margin-left:50px;
+    font-weight:600;
+}
+#profile{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-right: 3%;
+    height: 30px;
+    width: 7%;
+
+    align-items: center;
+    color: white;
+    padding-left: 3%;
+}
+.panel_contents{
+    width:91%;
+    margin:0 auto;
+    height:660px;
+    margin-top:15px;
+    border:2px solid white;
+    border-radius: 10px;
+    padding:15px;
+    padding-left:20px;
+}
+#Add{
+    width:47%;
+    background:#D1F10D;
+    border:1px solid #D1F10D;
+    border-radius:5px;
+    color:#4D4949;
+    font-weight:600;
+    float:left;
+    
+}
+#Search{
+    width:47%;  
+    background:#0F4D0A;
+    border:1px solid #0F4D0A;
+    border-radius:5px;
+    color:white;
+    float:left;
+    font-weight: 600;
+    margin-left:3%;
+}
+#Detail{
+    width:25%;
+    height:25px;
+    background-image:url("../img/ManagerDetail.png");
+    background-color: transparent;
+    background-repeat: no-repeat;
+    border:0px solid white;
+    margin-left:10%;
+}
+#Delete{
+    width:25%;
+    height:25px;
+    background-image:url("../img/Delete.png");
+    background-color: transparent;
+    background-repeat: no-repeat;
+    border:0px solid white;
+    margin-left:25%;
+    
+}
+.home_table{
+    width:9.8%;
+    height:30px;
+    border:1px solid white;
+    float:left;
+    color:white;
+    padding-left:0.7%;
+    font-size:16px;
+    padding-top:8px;
+    border-radius:2px;
+}
+.home_table2{
+    width:10.5%;
+    height:30px;
+    padding-left:0.35%;
+    padding-top:8px;
+    float:left;
+}
+.home_filter{
+    width:84%;
+    height:18px;
+    border-radius:3px;
+    background:#98A09C;
+    color:white;
+    border:1px solid;
+    border:1px solid white;
+    padding-left:10px;
+    font-size:14px;
+    margin-left:2px;
+    
+}
+.home_filter::placeholder{
+    color:white;
+}
+#DeletePopUp{
+    width:36%;
+    height:180px;
+    z-index: 1;
+    position: absolute;
+    left:32%;
+    top:25%;
+    background-color:#254C36;
+    padding-top:2%;
+    visibility:hidden
+    
+}
+#Accept{
+    float:left;
+    margin-left:22%;
+    margin-top:50px;
+    background-image:url("../img/Accept.png");
+    background-size: 100% 100%; 
+    width:35px;
+    height:30px;
+    border:0px solid white;
+}
+#Delete2{
+    float:left;
+    margin-left:35%;
+    margin-top:50px;
+    width:35px;
+    height:30px;
+    background-image:url("../img/Delete.png");
+    background-size: 100% 100%; 
+    border:0px solid white;
+}
+#ManagerDetail{
+    border:1px solid red;
+    visibility: collapse;
+    
+    border:2px solid white;
+    border-radius: 10px;
+    width:93%;
+    margin:0 auto;
+    margin-top:-35px;
+    margin-bottom:25px;
+
+}
+.title2{
+    color:white;
+    font-size:20px;
+    font-weight:600;
+    float:left;
+    margin-top:-100px;
+}
+#detail_image{
+    width:200px;
+    border:1px solid white;
+    background-color:white;
+    height:200px;
+    float:left;
+    border-radius:50%;
+    margin-left:25%;
+}
+.details{
+    width:30%;
+    height:600px;
+    float:left;  
+    margin-left:3%;
+    color:white;
+    font-size:20px;
+
+}

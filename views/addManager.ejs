@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Spor Gönüllüleri</title>
+        <link rel="icon" href="img/logo.png" type="img/png">
+        <link rel="stylesheet" href="style/addManager.css">
+        <script src="../dbOperation.js"></script>
+    </head>
+    <body>
+        
+        <div class="top_bar">
+            <a class ="top_bar_item" href="/home">Anasayfa</a>
+            <a class ="top_bar_item" href="/volunteers">Gönüllüler</a>
+            <a class ="top_bar_item" href="/events">Etkinlikler</a>
+            <a class ="top_bar_item" href="/education">Eğitimler</a>
+            <a class ="top_bar_item" href="/myAccount">Hesabım</a>
+        </div>
+
+
+       
+        <div id="addManager">
+            <span class="title" >Yetkili Ekle</span> 
+            <hr>
+            <form action="/saveManager" method="POST">
+                <div class="managerAddContents" style="width:24%">
+                    <div class="managerAddImage" >
+                        <img id="managerImg">
+                    </div>
+              
+                </div>
+                
+                
+                <div class="managerAddContents">
+                    <span class="adminAddLabels">Kullanıcı Adı:</span><input type="text" class="adminAddTextbox" name="adminName" value=""><br><br>
+                    <span class="adminAddLabels">Password:</span><input type="text" class="adminAddTextbox"  name="adminPassword" value=""><br><br>
+                    <span class="adminAddLabels">Adı:</span><input type="text" class="adminAddTextbox" name="adminFirstName" value=""><br><br>
+                    <span class="adminAddLabels">Soyadı:</span><input type="text" class="adminAddTextbox" name="adminLastName" value=""><br><br>
+                    <span class="adminAddLabels">Cinsiyet:</span><input type="text" class="adminAddTextbox" name="adminGender" value=""><br><br>
+                    <span class="adminAddLabels">Meslek:</span><input type="text" class="adminAddTextbox" name="adminJob" value="">
+                    
+                 
+                </div>
+                <div class="managerAddContents">
+                    <span class="adminAddLabels">E-posta:</span><input type="text" class="adminAddTextbox" name="adminEposta" ><br><br>
+                    <span class="adminAddLabels">Telefon:</span><input type="text" class="adminAddTextbox" name="adminPhoneNo" ><br><br>
+                    <span class="adminAddLabels">Yetki:</span><input type="text" class="adminAddTextbox" name="adminAuthority" ><br><br>
+                    <span class="adminAddLabels">Adress:</span><input type="text" class="adminAddTextbox" name="adminAddress" ><br><br>
+                    <span class="adminAddLabels">Yabancı Dil:</span><input type="text" class="adminAddTextbox" name="adminLanguage" ><br><br>
+                    <span class="adminAddLabels">Doğum Tarihi:</span><input type="text" class="adminAddTextbox" name="adminBirthday" ><br><br><br>
+                    <input type="submit" id="save" value="Kaydet">
+                </div>
+               
+                
+            </form>
+
+        </div>
+
+    </body>
+</html>

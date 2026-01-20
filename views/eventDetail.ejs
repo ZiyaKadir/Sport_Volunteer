@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spor Gönüllüleri</title>
+    <link rel="icon" href="image/logo.png" type="img/png">
+    <link rel="stylesheet" href="style/eventDetail.css">
+    <script src="../dbOperation.js"></script>
+</head>
+
+<body>
+
+    <div class="top_bar">
+        <a class="top_bar_item" href="/home" type="html">Anasayfa</a>
+        <a class="top_bar_item" href="/volunteers" type="html">Gönüllüler</a>
+        <a class="top_bar_item" href="/events" type="html">Etkinlikler</a>
+        <a class="top_bar_item" href="/education" type="html">Eğitimler</a>
+        <a class ="top_bar_item" href="/myAccount">Hesabım</a>
+    </div>
+    <span class="title" id="title1">Etkinlik Detayı</span>
+    <hr style="width:94%;margin:0 auto;margin-top:10px">
+    <div id="EventList">
+        <form action="/updateEvent" method="POST" enctype="multipart/form-data">
+        
+            <div class="eventDetailContent" style="width:20%;">
+                
+                <img id="myeventDetailImage" src="/img/temp_images/<%= event[0].idevent %>_event.jpg"><br><br>
+                <input type="file" name="picture" id="Picture"><br><br>
+            </div>
+            <div class="eventDetailContent">
+                <input type="text" name="eventId" style="visibility: hidden;width:0px;height:0px" value="<%= event[0].idevent %>">
+                <span class="eventDetailLabel">Etkinlik Adı:</span> 
+                <input type="text" class="eventDetailText" name="eventName" value="<%= event[0].eventName %>"><br><br>
+                <span class="eventDetailLabel">Durum:</span> 
+
+
+                <select class="eventDetailText" name="eventStatus" value="<%= event[0].eventStatus %>" style="width: 63%; height: 23px;">
+                    <option value="Devam Ediyor">Devam Ediyor</option>
+                    <option value="Bitti">Bitti</option>
+                    <option value="Daha Başlamadı">Daha Başlamadı</option>
+                </select>
+                <br><br>
+
+
+                <span class="eventDetailLabel">Başlangıç Tarihi:</span> 
+                <input type="text" class="eventDetailText" name="eventStartingDate" value="<%= event[0].eventStartingDate %>"><br><br>
+                <span class="eventDetailLabel">Bitiş Tarihi:</span> 
+                <input type="text" class="eventDetailText" name="eventFinishDate" value="<%= event[0].eventFinishDate %>"><br><br>
+                <span class="eventDetailLabel">Konum:</span> 
+                <input type="text" class="eventDetailText" name="eventLocation" value="<%= event[0].eventLocation %>"><br>
+            </div>
+            <div class="eventDetailContent">
+                <div style="width:100%;height:20px;color:white;margin-top:20px;font-size:18px"><span>Açıklama:</span></div>
+                <textarea class="eventDetailDescription" style="margin-top:10px;padding:8px" name="eventDescription"><%= event[0].eventDescription %></textarea><br><br>
+                <input type="submit" id="update_event" value="Kaydet">
+            </div>
+
+        </form>
+    </div><!--EventList-->
+  
+
+
+
+           
+        
+</body>
+
+</html>

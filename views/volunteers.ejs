@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spor Gönüllüleri</title>
+    <link rel="icon" href="image/logo.png" type="img/png">
+    <link rel="stylesheet" href="style/volunteers.css">
+    <script src="../dbOperation.js"></script>
+</head>
+
+<body>
+    <div class="top_bar">
+        <a class="top_bar_item" href="/home" type="html">Anasayfa</a>
+        <a class="top_bar_item" href="/volunteers" type="html">Gönüllüler</a>
+        <a class="top_bar_item" href="/events" type="html">Etkinlikler</a>
+        <a class="top_bar_item" href="/education" type="html">Eğitimler</a>
+        <a class="top_bar_item" href="/myAccount">Hesabım</a>
+    </div>
+
+    <div id="BlacklistPopUp" style="display: none;">
+        <span class="title" style="font-size:18px;margin-left:3%;float:left">Bu gönüllüyü kara listeye almak/çıkarmak
+            istediğinize emin misiniz?</span>
+        <br><br>
+        <form action="/volunteerBlacklist" method="POST">
+            <input id="Accept" class="BlacklistButton" name="" type="submit" value="">
+        </form>
+        <input id="Blacklist2" type="submit" onclick="closePopUpVolunteerBlacklist(this.name, event)" value="">
+
+    </div><!--blacklistPopUp-->
+
+
+    <div id="makeVolunteerAnManagerPopUp" style="display: none;">
+        <span class="title" style="font-size:18px;margin-left:3%;float:left">Bu gönüllüyü yönetici yapmak istediğinize
+            emin misiniz?</span>
+        <br><br>
+        <form action="/makeVolunteerAnManager" method="POST">
+            <input id="AcceptVolunteerAsManager" class="" name="" type="submit" value="">
+        </form>
+        <input id="Denied" type="submit" onclick="closePopupMakeVolunteerAnManager(this.name, event)" value="">
+
+    </div><!--makeAdminPopUp-->
+
+    <span class="title" id="title1" style=<%=title%>>Gönüllüler</span>
+    <div class="panel_contents" id="panel_contents" style=<%=panel_contents%>>
+        <div class="volunteer_table1" style="width: 12.5%; float: left;">
+            <!--burası karaliste ve arama butonu ve filtreleme için-->
+            <form action="/listBlacklistedVolunteers" method="POST">
+                <input type="submit" id="blacklist" value="Kara liste">
+            </form>
+            <form action="/volunteers" method="POST">
+                <input type="submit" value="Ara" id="Search_volunteer">
+        </div>
+
+        <table>
+            <tbody>
+                <tr>
+                    <div class="volunteer_table1"><input type="text" class="volunteer_filter" name="volunteerName"
+                            placeholder="Kullanıcı Adı"></div>
+                    <div class="volunteer_table1"><input type="text" class="volunteer_filter" name="volunteerFirstName"
+                            placeholder="Ad"></div>
+                    <div class="volunteer_table1"><input type="text" class="volunteer_filter" name="volunteerLastName"
+                            placeholder="Soyad"></div>
+                    <div class="volunteer_table1"><input type="text" class="volunteer_filter" name="volunteerEposta"
+                            placeholder="E-Posta"></div>
+                    <div class="volunteer_table1"><input type="text" class="volunteer_filter" name="volunteerTelNo"
+                            placeholder="Telefon Numarası"></div>    
+                    <div class="volunteer_table1"><input type="text" class="volunteer_filter" name="volunteerAddress"
+                        placeholder="Adres"></div>
+                    <div class="volunteer_table1"><input type="text" class="volunteer_filter" name="volunteerBirthday"
+                        placeholder="Doğum Tarihi"></div>
+                    <div class="volunteer_table1"><input type="text" class="volunteer_filter" name="volunteerGender"
+                        placeholder="Cinsiyet"></div>
+                    </form>
+                </tr>
+                <form action="/detailVolunteer" method="POST">
+                    <% for(var i=0; i<volunteer.length; i++) { %>
+                        <tr>
+                            <td
+                                style="width: 149px; <%= volunteer[i].volunteerBlacklist == 1 ? 'background-color: #222222;' : '' %>">
+                                <input id="Blacklist_logo" value="" name="<%= volunteer[i].idvolunteer %>"
+                                    onclick="openPopUpVolunteerBlacklist(this.name, event)" type="submit">
+                                <input id="Detail" type="submit" name="<%= volunteer[i].idvolunteer %>" value="">
+                            </td>
+                            <td class="volunteerInfo"
+                                style="<%= volunteer[i].volunteerBlacklist == 1 ? 'background-color: #222222;' : '' %>">
+                                <%= volunteer[i].volunteerName %>
+                            </td>
+                            <td class="volunteerInfo"
+                                style="<%= volunteer[i].volunteerBlacklist == 1 ? 'background-color: #222222;' : '' %>">
+                                <%= volunteer[i].volunteerFirstName %>
+                            </td>
+                            <td class="volunteerInfo"
+                                style="<%= volunteer[i].volunteerBlacklist == 1 ? 'background-color: #222222;' : '' %>">
+                                <%= volunteer[i].volunteerLastName %>
+                            </td>
+                            <td class="volunteerInfo"
+                                style="<%= volunteer[i].volunteerBlacklist == 1 ? 'background-color: #222222;' : '' %>">
+                                <%= volunteer[i].volunteerEposta %>
+                            </td>
+                            <td class="volunteerInfo"
+                                style="<%= volunteer[i].volunteerBlacklist == 1 ? 'background-color: #222222;' : '' %>">
+                                <%= volunteer[i].volunteerPhoneNo %>
+                            </td>
+                            <td class="volunteerInfo"
+                                style="<%= volunteer[i].volunteerBlacklist == 1 ? 'background-color: #222222;' : '' %>">
+                                <%= volunteer[i].volunteerAddress %>
+                            </td>
+                            <td class="volunteerInfo"
+                                style="<%= volunteer[i].volunteerBlacklist == 1 ? 'background-color: #222222;' : '' %>">
+                                <%= volunteer[i].volunteerBirthday %>
+                            </td>
+                            <td class="volunteerInfo"
+                                style="<%= volunteer[i].volunteerBlacklist == 1 ? 'background-color: #222222;' : '' %>">
+                                <%= volunteer[i].volunteerGender %>
+                            </td>
+                        </tr>
+                    <% } %>
+            </tbody>
+        </table>
+    </div><!-- panel_contents -->
+
+
+    <div id="VolunteerDetail" style="<%=VolunteerDetail%>">
+        <span class="title2">Gönüllü Bilgileri</span>
+        <div>
+            <div class="details">
+                <img id="detail_image_volunteer" src="<%= volunteer.length > 0 ? '/img/temp_images/' + volunteer[0].idvolunteer + '_volunteer.jpg' : '/img/default.png' %>">
+            </div>
+            <% if(volunteer.length!=0){ %>
+                <div class="details">
+                    <span>Kullanıcı Adı: <%= volunteer[0].volunteerName %></span><br><br>
+                    <span>Adı: <%= volunteer[0].volunteerFirstName %></span><br><br>
+                    <span>Telefon: <%= volunteer[0].volunteerPhoneNo %></span><br><br>
+                    <span>Cinsiyet: <%= volunteer[0].volunteerGender %></span><br><br>
+                    <span>Meslek: <%= volunteer[0].volunteerJob %></span><br><br>
+                </div>
+                <div class="details">
+                    <span>E-posta: <%= volunteer[0].volunteerEposta %></span><br><br>
+                    <span>Soyadı: <%= volunteer[0].volunteerLastName %></span><br><br>
+                    <span>Doğum Tarihi: <%= volunteer[0].volunteerBirthday %></span><br><br>
+                    <span>Adres: <%= volunteer[0].volunteerAddress %></span><br><br>
+                    <span>Yabancı Diller: <%= volunteer[0].volunteerLanguages %></span><br><br>
+                    <input type="submit" id="makeVolunteerAnManager" value="Bu Kişiyi Yönetici yap"
+                        onclick="openPopupMakeVolunteerAnManager('<%= volunteer[0].idvolunteer %>', event)">
+                </div>
+            <% } %>
+        </div>
+        </form>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Spor Gönüllüleri</title>
+        <link rel="icon" href="image/logo.png" type="img/png">
+        <link rel="stylesheet" href="style/education.css">
+        <script src="../dbOperation.js"></script>
+    </head>
+    <body>
+        
+        <div class="top_bar">
+            <a class ="top_bar_item" href="/home">Anasayfa</a>
+            <a class ="top_bar_item" href="/volunteers">Gönüllüler</a>
+            <a class ="top_bar_item" href="/events">Etkinlikler</a>
+            <a class ="top_bar_item" href="/education">Eğitimler</a>
+            <a class ="top_bar_item" href="/myAccount">Hesabım</a>
+        </div>
+
+
+
+        <div id="DeleteEducationPopUp" >
+            <span class="title" style="font-size:18px;margin-left:16%;float:left">Bu eğitimi silmek istediğinize emin
+                misiniz?</span>
+            <br><br>
+            <form action="/DeleteEducation" method="POST">
+                <input id="Accept" class="DeleteButton" name="" type="submit" value="">
+            </form>
+            <input id="Delete2" type="submit" onclick="closePopUpDeleteEducation(this.name, event)" value="">
+        </div><!--DeletePopUp-->
+
+
+
+
+
+        <span class="title" id="title1">Eğitimler</span>
+
+        <div class="panel_contents" id="panel_contents">
+            <div class="education_table" style="width:12.5%;float:left">
+
+                <form action="/addEducation" method="GET">
+                <input id="AddEducation" type="submit" value="Eğitim Ekle">
+                </form>
+                <form action="/education" method="POST">
+                <input id="SearchEducation" type="submit" value="Ara">
+            </div>
+            <div class="education_table"><input type="text" class="educationFilter" name="educationName" placeholder="Eğitim Başlığı"></div>
+            <div class="education_table"><input type="text" class="educationFilter" name="educationDescription" placeholder="Eğitim Açıklaması"></div>
+            <div class="education_table"><input type="text" class="educationFilter" name="educationTeacher" placeholder="Öğretmen Bilgisi"></div>
+            <div class="education_table"><input type="text" class="educationFilter" name="educationStatus" placeholder="Eğitim Durumu"></div>
+            <div class="education_table"><input type="text" class="educationFilter" name="educationStartingDate" placeholder="Eğitim Başlama Tarihi"></div>
+            <div class="education_table"><input type="text" class="educationFilter" name="educationFinishDate" placeholder="Eğitim Bitiş Tarihi"></div>
+            <div class="education_table"><input type="text" class="educationFilter" name="educationLocation" placeholder="Eğitim Konumu"></div>
+            </form>
+
+
+
+        
+
+
+        <!--alttaki kısım kişilerin listelendiği yer-->
+        <!--educations_table2 altta kişilerin sıralandığı yerdir-->
+        <table border="1">
+            <tbody>
+            <% for(var i=0; i<education.length; i++) { %>
+                <tr>
+                <td style="width: 162px;">
+                    <form action="/educationsDetail" method="POST">
+                        <input id="DetailEducation" type="submit" name="<%= education[i].ideducation %>" value="">
+                    </form>
+                        <input id="DeleteEducation" type="submit" name="<%= education[i].ideducation %>" value="" onclick="openPopUpDeleteEducation(this.name)"><!--onclick burada unutma-->
+                    <form action="/educationApplicants" method="POST">
+                        <input id="" type="text"  style="visibility:hidden;float:left;width:0px" name="<%= education[i].educationName %>">
+                        <input id="showHumans" onclick="" type="submit" value="" name="<%= education[i].ideducation %>">
+                    </form>
+                </td>
+                
+                        <td><%= education[i].educationName %></td>
+                        <td><%= education[i].educationDescription %></td>
+                        <td><%= education[i].educationTeacher %></td>
+                        <td><%= education[i].educationStatus %></td>
+                        <td><%= education[i].educationStartingDate %></td>
+                        <td><%= education[i].educationFinishDate %></td>
+                        <td><%= education[i].educationLocation %></td>
+            </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div><!--panel_contents-->
+
+
+
+
+    </form>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </body>
+</html>

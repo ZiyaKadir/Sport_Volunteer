@@ -1,0 +1,210 @@
+body{
+    margin-top: 0;
+    margin-left: 0;
+    margin-right: 0;
+    background: #5F5F5F;
+}
+.menu_button{
+    background-color: black;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    color:white;
+}
+
+th, td {
+    padding: 7px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px; 
+    border: 2px solid #ddd/* Maksimum genişlik belirlenirse, bu değeri dilediğiniz gibi ayarlayabilirsiniz */
+}
+.volunteerInfo{
+    width: 125px;
+    max-width: 125px;
+}
+.top_bar{
+    background-color: #0E5F42;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    border-bottom: 3px solid  black;
+    margin-bottom:25px;
+}
+
+.top_bar_item{
+    color: white;
+    text-decoration: none;
+    font-size: 100%;
+    justify-content: space-between;  
+    margin-left: 3%;
+    margin-right: 7%;  
+}
+.title{
+    color:white;
+    font-size:23px;
+    margin-left:50px;
+    font-weight:600;
+}
+
+.panel_contents{
+    width:91%;
+    margin:0 auto;
+    height:660px;
+    margin-top:15px;
+    border:2px solid white;
+    border-radius: 10px;
+    padding:15px;
+    padding-left:20px;
+}
+
+
+#Detail{
+    width:25%;
+    height:25px;
+    background-image:url("../img/ManagerDetail.png");
+    background-color: transparent;
+    background-repeat: no-repeat;
+    border:0px solid white;
+    margin-left:10%;
+}
+#Delete{
+    width:25%;
+    height:25px;
+    background-image:url("../img/Delete.png");
+    background-color: transparent;
+    background-repeat: no-repeat;
+    border:0px solid white;
+    margin-left:25%;
+    
+}
+
+
+#Accept{
+    float:left;
+    margin-left:22%;
+    margin-top:50px;
+    background-image:url("../img/Accept.png");
+    background-size: 100% 100%; 
+    width:35px;
+    height:25px;
+    border:0px solid white;
+}
+
+
+
+
+.details{
+    width:30%;
+    height:400px;
+    float:left;  
+    margin-left:3%;
+    margin-top: 20px;
+    color:white;
+    font-size:20px;
+
+}
+#educationIDinvinsible{
+    visibility: hidden;
+    height: 0px;
+    width: 0px;
+}
+.volunteer_table1{
+    width:10.5%;
+    height:30px;
+    padding-left:0.332%;
+    padding-top:8px;
+    float:left;
+}
+#Search_volunteer{
+    width:46%;  
+    background:#0F4D0A;
+    border:1px solid #0F4D0A;
+    border-radius:5px;
+    color:white;
+    float:left;
+    font-weight: 600;
+    margin-left:3%;
+}
+#blacklist{
+    width:47%;  
+    background:black;
+    border:1px solid #0F4D0A;
+    border-radius:5px;
+    color:white;
+    float:left;
+    font-weight: 600;
+    margin-left:3%;
+}
+.volunteer_filter{
+    width:87%;
+    height:18px;
+    border-radius:3px;
+    background:#98A09C;
+    color:white;
+    border:1px solid;
+    border:1px solid white;
+    padding-left:10px;
+    font-size:14px;
+    margin-left:2px;
+}
+
+#detail_image_volunteer{
+    width:200px;
+    height:200px;
+    border-radius:50%;
+    border:1px solid white;
+    background-color:white;
+    float:left;
+    margin-left:25%;
+    margin-top:-10px;
+}
+#VolunteerDetail{
+    border:1px solid red;
+    visibility: collapse;
+    margin-left:3.3%;
+    margin-top: -50px;
+    border:2px solid white;
+    border-radius: 10px;
+    width:93%;
+}
+
+
+#ApplicantDetail{
+    border:1px solid red;
+    visibility: collapse;
+    margin-left:3.3%;
+    margin-top: -40px;
+    border:2px solid white;
+    border-radius: 10px;
+    width:93%;
+}
+#blacklistAppliciant{
+    height: 38px;
+    width: 50%;
+    background: rgb(0, 0, 0);
+    border-radius: 5px;
+    color: white;
+    margin-top: 90px;
+    margin-left: 23%;
+
+}
+#buttonAcceptApplicants{
+    float:right;
+    width:160px;
+    height:35px;
+    padding:5px 10px 5px 10px;
+    background-color:royalblue;
+    border-radius:10px;
+    color:white;
+    margin-right:5%;
+    border:0;
+    margin-top:-30px
+}

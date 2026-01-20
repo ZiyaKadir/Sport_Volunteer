@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Spor Gönüllüleri</title>
+        <link rel="icon" href="img/logo.png" type="img/png">
+        <link rel="stylesheet" href="style/addEvent.css">
+        <script src="../dbOperation.js"></script>
+    </head>
+    <body>
+        
+        <div class="top_bar">
+            <a class ="top_bar_item" href="/home">Anasayfa</a>
+            <a class ="top_bar_item" href="/volunteers">Gönüllüler</a>
+            <a class ="top_bar_item" href="/events">Etkinlikler</a>
+            <a class ="top_bar_item" href="/education">Eğitimler</a>
+            <a class ="top_bar_item" href="/myAccount">Hesabım</a>
+        </div>
+
+
+        <span class="title2" >Etkinlik Ekle</span> 
+        <div id="addEvent">
+            <form action="/addEvent" method="POST" enctype="multipart/form-data">
+                <div class="details_event">
+                    <img id="detail_image_event" class="eventInfo">
+                    <input type="file" name="picture_event" id="picture_add_event" required><br><br>
+                    
+                </div>
+                
+                
+                <div class="details_event">
+                    <label for="eventName">Etkinlik Adı:</label>
+                    <input class="input_event" type="text" name="eventName" id="eventName_id">
+                    <br><br>
+                    <label for="eventStatus">Etkinlik Durumu:</label>
+                    <select class="input_event" name="eventStatus" id="eventStatus_id">
+                        <option value="Devam Ediyor">Devam Ediyor</option>
+                        <option value="Bitti">Bitti</option>
+                        <option value="Daha Başlamadı">Daha Başlamadı</option>
+                    </select>
+                    <br><br>
+                    <label for="eventStartingDate">Etkinlik Başlangıç Tarihi:</label>
+                    <input class="input_event" type="date" name="eventStartingDate" id="eventStartingDate_id">
+                    <br><br>
+                    <label for="eventFinishDate">Etkinlik Bitiş Tarihi:</label>
+                    <input class="input_event" type="date" name="eventFinishDate" id="eventFinishDate_id">
+                    <br><br>
+                    <label for="eventLocation">Etkinlik Konumu:</label>
+                    <input class="input_event" type="text" name="eventLocation" id="eventLocation_id">
+
+                </div>
+                <div class="details_event">
+                    <label id="label_eventDescription" for="Etkinlik Açıklaması">Etkinlik Açıklaması:</label>
+                    <textarea class="input_event" name="eventDescription" id="eventDescription_id" rows="10" cols="30"></textarea>
+                        
+                    <br><br>
+
+
+                </div>
+                
+                <input type="submit" id="save_event" value="Kaydet">
+            </form>
+
+        </div>
+
+    </body>
+</html>

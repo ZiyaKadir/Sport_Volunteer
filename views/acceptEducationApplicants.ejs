@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spor Gönüllüleri</title>
+    <link rel="icon" href="img/logo.png" type="img/png">
+    <link rel="stylesheet" href="style/AcceptEducationApplicants.css">
+    <script src="../dbOperation.js"></script>
+
+    </script>
+</head>
+
+<body>
+
+    <div class="top_bar">
+        <a class="top_bar_item" href="/home">Anasayfa</a>
+        <a class="top_bar_item" href="/volunteers">Gönüllüler</a>
+        <a class="top_bar_item" href="/events">Etkinlikler</a>
+        <a class="top_bar_item" href="/education">Eğitimler</a>
+        <a class="top_bar_item" href="/myAccount">Hesabım</a>
+    </div>
+    <span class="title">
+        <% if(volunteer.length != 0){ %> <%= volunteer[0].educationName %> <% } else { %> <%= educationName %> <% } %>
+                <form action="/convertExcelEducationApplicants" method="POST">
+                <input id="DetailEvent" type="text"  style="visibility:hidden;display: none;" name="<% if(volunteer.length != 0){ %> <%= volunteer[0].ideducation %> <% } else { %> <%= ideducation %> <% } %>">
+                <input id="DetailEvent" type="text" value="<% if(volunteer.length != 0){ %> <%= volunteer[0].educationName %> <% } else { %> <%= educationName %> <% } %>" style="visibility:hidden;display: none;" name="<% if(volunteer.length != 0){ %> <%= volunteer[0].educationName %> <% } else { %> <%= educationName %> <% } %>">
+                <input style="<%= buttonAcceptApplicants %>" type="submit" id="buttonAcceptApplicants" value="Excele Dönüştür">
+            </form>   
+    </span>
+    <div class="panel_contents" id="panel_contents" >
+        <div id="DivFilter">
+            <div class="volunteer_table1" style="width: 12.3%; float: left;">
+                <form action="/listBlacklistedVolunteers" method="POST">
+                    <input type="submit" id="blacklist" value="Kara liste">
+                </form>
+                <form action="/filterAcceptedEducationApplicants" method="POST">
+                    <input type="submit" value="Ara" id="Search_volunteer">
+            </div>
+
+
+            <!--ideducation bu invisible-->
+            <input id="educationIDinvinsible" value="<% if(volunteer.length!=0){%> <%= volunteer[0].ideducation %> <% }%>"
+                style="display: none;" name="ideducation" type="text">
+
+            <div class="volunteer_table1"><input type="text" class="volunteer_filter" name="volunteerName"
+                    placeholder="Kullanıcı Adı"></div>
+            <div class="volunteer_table1"><input type="text" class="volunteer_filter" name="volunteerFirstName"
+                    placeholder="Ad"></div>
+            <div class="volunteer_table1"><input type="text" class="volunteer_filter" name="volunteerLastName"
+                    placeholder="Soyad"></div>
+            <div class="volunteer_table1"><input type="text" class="volunteer_filter" name="volunteerEposta"
+                    placeholder="E-Posta"></div>
+            <div class="volunteer_table1"><input type="text" class="volunteer_filter" name="volunteerTelNo"
+                    placeholder="Telefon Numarası"></div>
+            <div class="volunteer_table1"><input type="text" class="volunteer_filter" name="volunteerBirthday"
+                    placeholder="Doğum Tarihi"></div>
+            <div class="volunteer_table1"><input type="text" class="volunteer_filter" name="volunteerGender"
+                    placeholder="Cinsiyet"></div>
+            <div class="volunteer_table1"><input type="text" class="volunteer_filter" name="volunteerAddress"
+                    placeholder="Adres"></div>
+            </form>
+        </div><!--DivFilter-->
+        <table>
+            <tbody>
+                <% if(volunteer.length!=0){%>
+                    <% for(var i=0; i<volunteer.length; i++) { %>
+                        <tr>
+                            <td
+                                style="width: 149px; <%= volunteer[i].volunteerBlacklist == 1 ? 'background-color: #222222;' : '' %>">
+                                <form action="/acceptEducationApplicants" method="POST">
+                                    <input style="margin:0px;visibility: hidden; width:0;height:0;float:left"
+                                        value="<%= volunteer[i].ideducation %>" name="<% if(volunteer.length != 0){ %> <%= volunteer[0].ideducation %> <% } else { %> <%= ideducation %> <% } %>"
+                                        type="text">
+                                  
+                                </form>
+                                <form action="/resetApplicationStatusEducation" method="POST">
+                                    <input style="margin:0px;visibility: hidden; width:0;height:0;float:left"
+                                        name="<%= volunteer[i].ideducation %>" type="text">
+
+                                        <input type="text" style="display: none;" name="<%= volunteer[i].educationName %>">
+
+                                    <input id="Delete" style="margin:0px;margin-left:4%;float:left" value=""
+                                        name="<%= volunteer[i].idvolunteer %>" type="submit">
+                                </form>
+
+                                <form action="/showApplicantDetail" method="POST">
+                                    <input id="Detail" style="margin:0px;margin-left:4%" type="submit"
+                                        name="<%= volunteer[i].idvolunteer %>" value="">
+
+                            </td>
+                            <td class="volunteerInfo"
+                                style="<%= volunteer[i].volunteerBlacklist == 1 ? 'background-color: #222222;' : '' %>">
+                                <%= volunteer[i].volunteerName %>
+                            </td>
+                            <td class="volunteerInfo"
+                                style="<%= volunteer[i].volunteerBlacklist == 1 ? 'background-color: #222222;' : '' %>">
+                                <%= volunteer[i].volunteerFirstName %>
+                            </td>
+                            <td class="volunteerInfo"
+                                style="<%= volunteer[i].volunteerBlacklist == 1 ? 'background-color: #222222;' : '' %>">
+                                <%= volunteer[i].volunteerLastName %>
+                            </td>
+                            <td class="volunteerInfo"
+                                style="<%= volunteer[i].volunteerBlacklist == 1 ? 'background-color: #222222;' : '' %>">
+                                <%= volunteer[i].volunteerEposta %>
+                            </td>
+                            <td class="volunteerInfo"
+                                style="<%= volunteer[i].volunteerBlacklist == 1 ? 'background-color: #222222;' : '' %>">
+                                <%= volunteer[i].volunteerPhoneNo %>
+                            </td>
+                            <td class="volunteerInfo"
+                                style="<%= volunteer[i].volunteerBlacklist == 1 ? 'background-color: #222222;' : '' %>">
+                                <%= volunteer[i].volunteerBirthday %>
+                            </td>
+                            <td class="volunteerInfo"
+                                style="<%= volunteer[i].volunteerBlacklist == 1 ? 'background-color: #222222;' : '' %>">
+                                <%= volunteer[i].volunteerGender %>
+                            </td>
+                            <td class="volunteerInfo"
+                                style="<%= volunteer[i].volunteerBlacklist == 1 ? 'background-color: #222222;' : '' %>">
+                                <%= volunteer[i].volunteerAddress %>
+                            </td>
+                        </tr>
+                        </form>
+                        <% } %>
+                            <% } %>
+            </tbody>
+        </table>
+
+    </div><!--panel_contents-->
+
+    <div id="ApplicantDetail" >
+        <div>
+            <div class="details">
+                <% if(volunteer.length!=0){ %>
+                <img id="detail_image_volunteer"
+                    src="<%= volunteer.length > 0 ? '/img/temp_images/' + volunteer[0].idvolunteer + '_volunteer.jpg' : '/img/default.png' %>">
+                <form action="/volunteerBlacklist" method="POST">
+                <input value="Bu kişiyi karalisteye al/çıkar" type="submit" name="<%=volunteer[0].idvolunteer%>" id="blacklistAppliciant">
+                <% } %>
+            </form>
+            </div>
+            <% if(volunteer.length!=0){ %>
+                <div class="details">
+                    <span>Kullanıcı Adı: <%= volunteer[0].volunteerName %></span><br><br>
+                    <span>Adı: <%= volunteer[0].volunteerFirstName %></span><br><br>
+                    <span>Telefon: <%= volunteer[0].volunteerPhoneNo %></span><br><br>
+                    <span>Cinsiyet: <%= volunteer[0].volunteerGender %></span><br><br>
+                    <span>Meslek: <%= volunteer[0].volunteerJob %></span><br><br>
+                </div>
+                <div class="details">
+                    <span>E-posta: <%= volunteer[0].volunteerEposta %></span><br><br>
+                    <span>Soyadı: <%= volunteer[0].volunteerLastName %></span><br><br>
+                    <span>Doğum Tarihi: <%= volunteer[0].volunteerBirthday %></span><br><br>
+                    <span>Adres: <%= volunteer[0].volunteerAddress %></span><br><br>
+                    <span>Yabancı Diller: <%= volunteer[0].volunteerLanguages %></span><br><br>
+                </div>
+                <% } %>
+        </div>
+    </div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Spor Gönüllüleri</title>
+        <link rel="icon" href="img/logo.png" type="img/png">
+        <link rel="stylesheet" href="style/addEducation.css">
+        <script src="../dbOperation.js"></script>
+    </head>
+    <body>
+        
+        <div class="top_bar">
+            <a class ="top_bar_item" href="/home">Anasayfa</a>
+            <a class ="top_bar_item" href="/volunteers">Gönüllüler</a>
+            <a class ="top_bar_item" href="/events">Etkinlikler</a>
+            <a class ="top_bar_item" href="/education">Eğitimler</a>
+            <a class ="top_bar_item" href="/myAccount">Hesabım</a>
+        </div>
+
+
+        <span class="title2" >Eğitim Ekle</span> 
+        <div id="addEvent">
+            <form action="/addEducation" method="POST" enctype="multipart/form-data">
+                <div class="details_education">
+                    <img id="detail_image_education" class="eventInfo">
+                    <input type="file" name="picture_education" id="picture_add_education" required><br><br>
+                    
+                </div>
+                
+                
+                <div class="details_education">
+                    <label for="eventName">Eğitim Adı:</label>
+                    <input class="input_education" type="text" name="educationName" id="eventName_id">
+                    <br><br>
+                    <label for="educationStatus">Eğitim Durumu:</label>
+                    <select class="input_education" name="educationStatus" id="educationStatus_id">
+                        <option value="Devam Ediyor">Devam Ediyor</option>
+                        <option value="Bitti">Bitti</option>
+                        <option value="Daha Başlamadı">Daha Başlamadı</option>
+                    </select>
+                    <br><br>
+                    <label for="educationStartingDate">Eğitim Başlangıç Tarihi:</label>
+                    <input class="input_education" type="date" name="educationStartingDate" id="educationStartingDate_id">
+                    <br><br>
+                    <label for="educationFinishDate">Eğitim Bitiş Tarihi:</label>
+                    <input class="input_education" type="date" name="educationFinishDate" id="educationFinishDate_id">
+                    <br><br>
+                    <label for="educationFinishDate">Eğitim Öğretmen:</label>
+                    <input class="input_education" type="text" name="educationTeacher" id="educationTeacher_id">
+                    <br><br>
+                    <label for="educationLocation">Eğitim Konumu:</label>
+                    <input class="input_education" type="text" name="educationLocation" id="educationLocation_id">
+
+                </div>
+                <div class="details_education">
+                    <label id="label_eventDescription" for="Etkinlik Açıklaması">Eğitim Açıklaması:</label>
+                    <textarea class="input_education" name="educationDescription" id="eventDescription_id" rows="10" cols="30"></textarea>
+                        
+                    <br><br>
+
+
+                </div>
+                
+                <input type="submit" id="save_event" value="Kaydet">
+            </form>
+
+        </div>
+
+    </body>
+</html>

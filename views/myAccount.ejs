@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Spor Gönüllüleri</title>
+        <link rel="icon" href="img/logo.png" type="img/png">
+        <link rel="stylesheet" href="style/myAccount.css">
+        <script src="../dbOperation.js"></script>
+       
+        </script>
+    </head>
+    <body>
+        
+        <div class="top_bar">
+            <a class ="top_bar_item" href="/home">Anasayfa</a>
+            <a class ="top_bar_item" href="/volunteers">Gönüllüler</a>
+            <a class ="top_bar_item" href="/events">Etkinlikler</a>
+            <a class ="top_bar_item" href="/education">Eğitimler</a>
+            <a class ="top_bar_item" href="/myAccount">Hesabım</a>
+        </div>
+        <div id="myAccountContent">
+            <span class="title3" >Hesabım</span> 
+            <hr>
+            <form action="/myAccountUpdate" method="POST" enctype="multipart/form-data">
+            <div class="myAccountContents" style="width:20%">
+                <img id="myAcconutImage" src="/img/temp_images/<%= admin[0].idadmin %>_admin.jpg"><br><br>
+                    <input type="file" name="picture" id="Picture"><br><br>
+            </div>
+            <div class="myAccountContents">
+                <span class="myAccountLabels">Kullanıcı Adı:</span><input type="text" class="myAccountTextbox" name="adminName" value="<%=admin[0].adminName%>"><br><br>
+                <span class="myAccountLabels">Password:</span><input type="text" class="myAccountTextbox"  name="adminPassword" placeholder="********"><br><br>
+                <span class="myAccountLabels">Adı:</span><input type="text" class="myAccountTextbox" name="adminFirstName" value="<%=admin[0].adminFirstName%>"><br><br>
+                <span class="myAccountLabels">Soyadı:</span><input type="text" class="myAccountTextbox" name="adminLastName" value="<%=admin[0].adminLastName%>"><br><br>
+                <span class="myAccountLabels">Cinsiyet:</span><input type="text" class="myAccountTextbox" name="adminGender" value="<%=admin[0].adminGender%>"><br><br>
+                <span class="myAccountLabels">Meslek:</span><input type="text" class="myAccountTextbox" name="adminJob" value="<%=admin[0].adminJob%>">
+            </div>
+            <div class="myAccountContents">
+                <span class="myAccountLabels">E-posta:</span><input type="email" class="myAccountTextbox" name="adminEposta" value="<%=admin[0].adminEposta%>"><br><br>
+                <span class="myAccountLabels">Telefon:</span><input type="tel" class="myAccountTextbox" name="adminPhoneNo" value="<%=admin[0].adminPhoneNo%>"><br><br>
+                <span class="myAccountLabels">Yetki:</span><input type="text" class="myAccountTextbox" name="adminAuthority" value="<%=admin[0].adminAuthority%>"><br><br>
+                <span class="myAccountLabels">Adress:</span><input type="text" class="myAccountTextbox" name="adminAddress" value="<%=admin[0].adminAddress%>"><br><br>
+                <span class="myAccountLabels">Yabancı Dil:</span><input type="text" class="myAccountTextbox" name="adminLanguage" value="<%=admin[0].adminLanguage%>"><br><br>
+                <span class="myAccountLabels">Doğum Tarihi:</span><input type="date" class="myAccountTextbox" name="adminBirthday" value="<%=admin[0].adminBirthday%>"><br><br><br>
+                <span class="myAcconutWarning" value=""><%=hata%></span><br>
+                <input type="submit" id="myAccountUpdateButton" value="Güncelle" >
+            </div>
+        </form>
+        <form action="/logOut" method="POST"> <input type="submit" id="LogOutButton" value="Çıkış Yap"></form>
+            
+        </div>
+    </body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Login Page</title>
+    <link rel="stylesheet" type="text/css" href="/style/login.css">
+</head>
+<body>
+    <div id="login_main">
+        <div id="login_logo_background">
+            <div id="login_logo">
+                <img src="/img/logo.png" alt="" >
+            </div><!--login_logo div-->
+           
+
+            
+        </div><!--login_logo_background div-->
+        <form action="/" method="POST">
+            <div id="input_section">
+                <span class="input_label">Kullanıcı Adı</span><br>
+                    <input class="input_textbox" type="text" value="admin" name="adminName"><br>
+            
+                <span class="input_label">Şifre</span><br>
+                    <input class="input_textbox" type="password" value="admin" name="adminPassword"><br>
+                <a href=""><span class="input_label" style="font-size:15px;">Hesabınıza girmekte sorun mu yaşıyorsunuz?</span></a><br>
+                <span class="error_label" name="adminError"><%=hata%></span><br>
+                <input id="input_button" type="submit" value="Giriş Yap">
+            </div><!--input_section div-->
+        </form>
+    </div><!--login_main div-->
+</body>
+</html>

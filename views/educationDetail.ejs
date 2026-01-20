@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spor Gönüllüleri</title>
+    <link rel="icon" href="image/logo.png" type="img/png">
+    <link rel="stylesheet" href="style/educationDetail.css">
+    <script src="../dbOperation.js"></script>
+</head>
+
+<body>
+
+    <div class="top_bar">
+        <a class="top_bar_item" href="/home" type="html">Anasayfa</a>
+        <a class="top_bar_item" href="/volunteers" type="html">Gönüllüler</a>
+        <a class="top_bar_item" href="/events" type="html">Etkinlikler</a>
+        <a class="top_bar_item" href="/education" type="html">Eğitimler</a>
+        <a class ="top_bar_item" href="/myAccount">Hesabım</a>
+    </div>
+    <span class="title" id="title1">Eğitim Detayı</span>
+    <hr style="width:94%;margin:0 auto;margin-top:10px">
+    <div id="EducationList">
+        <form action="/updateEducation" method="POST" enctype="multipart/form-data">
+        
+            <div class="educationDetailContent" style="width:20%;">
+                
+                <img id="myeducationDetailImage" src="/img/temp_images/<%= education[0].ideducation %>_education.jpg"><br><br>
+                <input type="file" name="picture" id="Picture"><br><br>
+            </div>
+            <div class="educationDetailContent">
+                <input type="text" name="educationId" style="visibility: hidden;width:0px;height:0px" value="<%= education[0].ideducation %>">
+                <span class="educationDetailLabel">Etkinlik Adı:</span> 
+                <input type="text" class="educationDetailText" name="educationName" value="<%= education[0].educationName %>"><br><br>
+                <span class="educationDetailLabel">Öğretmen Bilgisi</span>
+                <input type="text" class="educationDetailText" name="educationTeacher" value="<%= education[0].educationTeacher %>"><br><br>
+                <span class="educationDetailLabel">Durum:</span> 
+                
+                
+
+                <select class="educationDetailText" name="educationStatus" value="<%= education[0].educationStatus %>" style="width: 63%; height: 23px;">
+                    <option value="Devam Ediyor">Devam Ediyor</option>
+                    <option value="Bitti">Bitti</option>
+                    <option value="Daha Başlamadı">Daha Başlamadı</option>
+                </select>
+                <br><br>
+                
+                <span class="educationDetailLabel">Başlangıç Tarihi:</span> 
+                <input type="text" class="educationDetailText" name="educationStartingDate" value="<%= education[0].educationStartingDate %>"><br><br>
+                <span class="educationDetailLabel">Bitiş Tarihi:</span> 
+                <input type="text" class="educationDetailText" name="educationFinishDate" value="<%= education[0].educationFinishDate %>"><br><br>
+                <span class="educationDetailLabel">Konum:</span> 
+                <input type="text" class="educationDetailText" name="educationLocation" value="<%= education[0].educationLocation %>"><br>
+            </div>
+            <div class="educationDetailContent">
+                <div style="width:100%;height:20px;color:white;margin-top:20px;font-size:18px"><span>Açıklama:</span></div>
+                <textarea class="educationDetailDescription" style="margin-top:10px;padding:8px" name="educationDescription"><%= education[0].educationDescription %></textarea><br><br>
+                <input type="submit" id="update_education" value="Kaydet">
+            </div>
+
+        </form>
+    </div><!--EducationList-->
+  
+
+
+
+           
+        
+</body>
+
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spor Gönüllüleri</title>
+    <link rel="icon" href="image/logo.png" type="img/png">
+    <link rel="stylesheet" href="style/events.css">
+    <script src="../dbOperation.js"></script>
+</head>
+
+<body>
+
+    <div class="top_bar">
+        <a class="top_bar_item" href="/home" type="html">Anasayfa</a>
+        <a class="top_bar_item" href="/volunteers" type="html">Gönüllüler</a>
+        <a class="top_bar_item" href="/events" type="html">Etkinlikler</a>
+        <a class="top_bar_item" href="/education" type="html">Eğitimler</a>
+        <a class ="top_bar_item" href="/myAccount">Hesabım</a>
+    </div>
+
+  
+
+
+
+
+
+
+    <div id="DeleteEventPopUp">
+        <span class="title" style="font-size:18px;margin-left:16%;float:left">Bu etkinliği silmek istediğinize emin
+            misiniz?</span>
+        <br><br>
+        <form action="/DeleteEvent" method="POST">
+            <input id="Accept" class="DeleteButton" name="" type="submit" value="">
+        </form>
+        <input id="Delete2" type="submit" onclick="closePopUpDeleteEvent(this.name, event)" value="">
+    </div><!--DeletePopUp-->
+
+
+
+
+
+    <div id="EventList">
+        <span class="title" id="title1">Etkinlikler</span>
+        <div class="panel_contents">
+            <div id="DivFilter">
+                <div class="event_table" style="width:16.0%;float:left;">
+
+                <form action="/addEvent" method="GET">
+                <input id="AddEvent" type="submit" value="Etkinlik Ekle">
+                </form><!--/addEvent-->
+                <form action="/eventsFilter" method="POST">
+                <input id="SearchEvent" type="submit" value="Ara">
+                </div>
+                <div class="event_table" ><input type="text" class="eventFilter" name="eventName" 
+                    placeholder="Etkinlik Adı"></div>
+                <div class="event_table" ><input type="text" class="eventFilter" name="eventDescription" 
+                    placeholder="Etkinlik Açıklaması"></div>
+                <div class="event_table" ><input type="text" class="eventFilter" name="eventStatus"
+                    placeholder="Etkinlik Durumu"></div>
+                <div class="event_table" ><input type="text" class="eventFilter" name="eventStartingDate"
+                    placeholder="Etkinlik Başlama Tarihi"></div>
+                <div class="event_table" ><input type="text" class="eventFilter" name="eventFinishDate"
+                    placeholder="Etkinlik Bitiş Tarihi"></div>
+                <div class="event_table" ><input type="text" class="eventFilter" name="eventLocation"
+                     placeholder="Etkinlik Address"></div>    
+                </form><!--/events-->
+            </div><!--DivFilter-->
+            
+            <table border="1">
+                <tbody>
+                    <% for(var i=0; i<event.length; i++) { %>
+                    <tr>
+                        <td>
+                            
+                            
+                            <form action="/eventsDetail" method="POST">
+                                <input id="DetailEvent" value="" type="submit"  name="<%= event[i].idevent %>">
+                            </form>
+                            
+                            <input id="DeleteEvent" value="" type="submit" name="<%= event[i].idevent %>" onclick="openPopUpDeleteEvent(this.name)">
+                            <form action="/eventsApplicants" method="POST">
+                                <input id="" type="text"  style="visibility:hidden;float:left;width:0px" name="<%= event[i].eventName %>">
+                                <input id="showHumans" value="" type="submit" name="<%= event[i].idevent %>" >
+                            </form>
+                        </td>
+                        <td><%= event[i].eventName %></td>
+                        <td><%= event[i].eventDescription %></td>
+                        <td><%= event[i].eventStatus %></td>
+                        <td><%= event[i].eventStartingDate %></td>
+                        <td><%= event[i].eventFinishDate %></td>
+                        <td><%= event[i].eventLocation %></td>
+                    </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div><!--panel_contents-->
+    </div><!--EventList-->
+          
+</body>
+
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spor Gönüllüleri</title>
+    <link rel="icon" href="img/logo.png" type="img/png">
+    <link rel="stylesheet" href="style/home.css">
+    <script src="../dbOperation.js"></script>
+
+    </script>
+</head>
+
+<body>
+
+    <div class="top_bar">
+        <a class="top_bar_item" href="/home">Anasayfa</a>
+        <a class="top_bar_item" href="/volunteers">Gönüllüler</a>
+        <a class="top_bar_item" href="/events">Etkinlikler</a>
+        <a class="top_bar_item" href="/education">Eğitimler</a>
+        <a class="top_bar_item" href="/myAccount">Hesabım</a>
+    </div>
+    <span class="title" style=<%=title%>>Yöneticiler</span>
+
+
+    <div id="DeletePopUp">
+        <span class="title" style="font-size:18px;margin-left:16%;float:left">Bu yöneticiyi silmek istediğinize emin
+            misiniz?</span>
+        <br><br>
+        <form action="/homeDeleteManager" method="POST">
+            <input id="Accept" class="DeleteButton" name="" type="submit" value="">
+        </form>
+        <input id="Delete2" type="submit" onclick="closePopUp(this.name, event)" value="">
+    </div><!--DeletePopUp-->
+
+
+    <div class="panel_contents" id="panel_contents" style=<%=panel_contents%>>
+        <div class="home_table2" style="width:12.5%;float:left">
+
+            <form action="/addManager" method="POST">
+                <input id="Add" type="submit" value="Ekle">
+            </form>
+            <form action="/home" method="POST">
+                <input id="Search" type="submit" value="Ara">
+        </div>
+        <table>
+            <tbody>
+                <tr>
+                    <div class="home_table2"><input type="text" class="home_filter" name="adminName"
+                            placeholder="Kullanıcı adı">
+                    </div>
+                    <div class="home_table2"><input type="text" class="home_filter" name="adminFirstName"
+                            placeholder="Ad"></div>
+                    <div class="home_table2"><input type="text" class="home_filter" name="adminLastName"
+                            placeholder="Soyad"></div>
+                    <div class="home_table2"><input type="text" class="home_filter" name="adminEposta"
+                            placeholder="E-Posta"></div>
+                    <div class="home_table2"><input type="text" class="home_filter" name="adminTelNo"
+                            placeholder="Telefon Numarası"></div>
+                    <div class="home_table2"><input type="text" class="home_filter" name="adminBirthday"
+                            placeholder="Doğum Tarihi">
+                    </div>
+                    <div class="home_table2"><input type="text" class="home_filter" name="adminGender"
+                            placeholder="Cinsiyet"></div>
+                    <div class="home_table2"><input type="text" class="home_filter" name="adminAddress"
+                            placeholder="Adres"></div>
+                    </form>
+                </tr>
+                <form action="/homeManagerDetail" method="POST">
+                    <% for(var i=0; i<admins.length; i++) {%>
+                        <tr>
+                            <td style="width: 149px">
+
+                                <input id="Detail" type="submit" name="<%=admins[i].idadmin%>" value="">
+                                <input id="Delete" name="<%=admins[i].idadmin%>" onclick="openPopUp(this.name, event)"
+                                    type="submit" value="">
+                                    
+                            </td>
+                            <td class="adminInfo">
+                                <%=admins[i].adminName %>
+                            </td>
+                            <td class="adminInfo">
+                                <%=admins[i].adminFirstName %>
+                            </td>
+                            <td class="adminInfo">
+                                <%=admins[i].adminLastName %>
+                            </td>
+                            <td class="adminInfo">
+                                <%=admins[i].adminEposta %>
+                            </td>
+                            <td class="adminInfo">
+                                <%=admins[i].adminPhoneNo %>
+                            </td>
+                            <td class="adminInfo">
+                                <%=admins[i].adminBirthday %>
+                            </td>
+                            <td class="adminInfo">
+                                <%=admins[i].adminGender %>
+                            </td>
+                            <td class="adminInfo">
+                                <%=admins[i].adminAddress %>
+                            </td><!--burayı dp op dan güncelle-->
+                        </tr>
+                        <% } %>
+            </tbody>
+        </table>
+    </div><!--panel_contents-->
+    <div id="ManagerDetail" style=<%=ManagerDetail%>>
+
+        <span class="title2">Yetkili Bilgileri</span>
+        <div id="details_total">
+            <div class="details">
+                <img id="detail_image" src="<%= admins.length > 0 ? '/img/temp_images/' + admins[0].idadmin + '_admin.jpg' : '/img/default.png' %>">
+            </div>
+
+            <div class="details">
+                <%if(admins.length!=0){%>
+                    <span>Kullanıcı Adı: <%= admins[0].adminName%></span><br><br>
+                    <span>Adı: <%= admins[0].adminFirstName%></span><br><br>
+                    <span>Telefon: <%= admins[0].adminPhoneNo%></span><br><br>
+                    <span>Cinsiyet: <%= admins[0].adminGender %> </span><br><br>
+                    <span>Meslek: <%= admins[0].adminJob %> </span><br><br>
+
+
+
+            </div>
+            <div class="details">
+                <span>E-posta: <%= admins[0].adminEposta%></span><br><br>
+                <span>Soyadı: <%= admins[0].adminLastName%></span><br><br>
+                <span>Yetki: <%= admins[0].adminAuthority%></span><br><br>
+                <span>Doğum tarihi:: <%= admins[0].adminBirthday %> </span><br><br>
+                <span>Adres: <%= admins[0].adminAddress %> </span><br><br>
+                <span>Yabancı dil: <%= admins[0].adminLanguage %> </span><br><br>
+
+                <%}%>
+            </div>
+        </div>
+    </div>
+    </form>
+
+</body>
+
+</html>
